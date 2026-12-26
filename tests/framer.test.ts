@@ -13,7 +13,7 @@ const data = vi.hoisted(() => {
   const by = (id: string) => nodes.find((n) => n.id === id) ?? null;
   return { nodes, by, selected: [by('Card')!], listener: undefined as undefined | ((n: unknown[]) => void), saved: null as string | null };
 });
-vi.mock('framer-plugin', () => {
+vi.mock('@framer/plugin', () => {
   const has = (key: string) => (n: object) => key in n;
   return {
     framer: {

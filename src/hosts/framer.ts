@@ -2,7 +2,7 @@
  * Framer. The plugin and its interface are the same page, and every question to Framer is asynchronous. Framer sites already
  * answer to the window by themselves (breakpoints, percentages), so this only reads: code, sizes and text styles.
  */
-import { framer, isComponentInstanceNode, isFrameNode, isTextNode, supportsBorderRadius, supportsLayout, supportsPins, supportsPosition, supportsRotation, supportsSize, supportsSizeConstraints, type AnyNode, type CanvasNode } from 'framer-plugin';
+import { framer, isComponentInstanceNode, isFrameNode, isTextNode, supportsBorderRadius, supportsLayout, supportsPins, supportsPosition, supportsRotation, supportsSize, supportsSizeConstraints, type AnyNode, type CanvasNode } from '@framer/plugin';
 import { connect, type Host } from './common';
 import type { DesignNode, Pin, Prop, Props, Sizing, ToHost, ToUi } from '../core/model';
 

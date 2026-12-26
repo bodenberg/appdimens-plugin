@@ -27,12 +27,12 @@ jobs:
       - run: npx playwright install --with-deps --only-shell chromium
       - run: npm run check
       - run: npm run package
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: appdimens-plugins
           path: release/*.zip
           if-no-files-found: error
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: ${{ !cancelled() }}
         with:
           name: interface-screenshots
