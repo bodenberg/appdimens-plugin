@@ -1,0 +1,1 @@
+{ "extends": "../../tsconfig.json", "compilerOptions": { "esModuleInterop": true }, "include": ["sketch.ts", "sketch-remote.d.ts", "../../node_modules/sketch-plugin-types/index.d.ts"] }
