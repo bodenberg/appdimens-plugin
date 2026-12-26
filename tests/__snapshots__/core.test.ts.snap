@@ -1,0 +1,195 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`code > android-compose theme file 1`] = `
+"// AppDimens: base screen 390×844, auto
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.dp
+import com.appdimens.dynamic.compose.auto.*
+
+object Dimens {
+    val space16: Dp @Composable get() = 12.31.asdp  // 16 → 16
+    val tituloGrande: TextUnit @Composable get() = 18.46.assp  // 24 → 24
+    val size2xl: Dp @Composable get() = 24.62.asdp  // 32 → 32.01
+    val borderThin: Dp = 1.dp  // fixed
+}
+"
+`;
+
+exports[`code > android-views theme file 1`] = `
+"// AppDimens: base screen 390×844, auto. Pixels.
+import android.content.Context
+import com.appdimens.dynamic.code.auto.*
+
+object Dimens {
+    fun space16(context: Context): Float = 12.31.asdp(context)  // 16 → 16
+    fun tituloGrande(context: Context): Float = 18.46.assp(context)  // 24 → 24
+    fun size2xl(context: Context): Float = 24.62.asdp(context)  // 32 → 32.01
+    fun borderThin(context: Context): Float = 1f * context.resources.displayMetrics.density  // fixed
+}
+"
+`;
+
+exports[`code > android-xml theme file 1`] = `
+"<?xml version="1.0" encoding="utf-8"?>
+<!-- AppDimens: base screen 390×844, scaled -->
+<resources>
+    <dimen name="space_16">@dimen/_12sdp</dimen> <!-- 16 → 15.6 -->
+    <dimen name="titulo_grande">@dimen/_18ssp</dimen> <!-- 24 → 23.4 -->
+    <dimen name="size_2xl">@dimen/_25sdp</dimen> <!-- 32 → 32.5 -->
+    <dimen name="border_thin">1dp</dimen> <!-- fixed -->
+</resources>
+"
+`;
+
+exports[`code > apple theme file 1`] = `
+"// AppDimens: base screen 390×844, auto
+import CoreGraphics
+import AppDimens
+import AppDimensAuto
+
+enum Dimens {
+    static var space16: CGFloat { 12.31.asdp }  // 16 → 16
+    static var tituloGrande: CGFloat { 18.46.assp }  // 24 → 24
+    static var size2xl: CGFloat { 24.62.asdp }  // 32 → 32.01
+    static var borderThin: CGFloat { 1 }  // fixed
+}
+"
+`;
+
+exports[`code > dotnet theme file 1`] = `
+"// AppDimens: base screen 390×844, auto
+// Fractions with a strategy need AppDimens.Net newer than 3.6.1; on 3.6.1 use 11.68.ToAutoDp(context).
+public static class Dimens
+{
+    public static float Space16 => 12.31.ASdp(); // 16 → 16
+    public static float TituloGrande => 18.46.ASsp(); // 24 → 24
+    public static float Size2xl => 24.62.ASdp(); // 32 → 32.01
+    public static float BorderThin => 1f; // fixed
+}
+"
+`;
+
+exports[`code > flutter theme file 1`] = `
+"// AppDimens: base screen 390×844, auto
+import 'package:appdimens_flutter/appdimens.dart';
+import 'package:appdimens_auto/appdimens_auto.dart';
+
+abstract final class Dimens {
+  static double get space16 => 12.31.asdp; // 16 → 16
+  static double get tituloGrande => 18.46.assp; // 24 → 24
+  static double get size2xl => 24.62.asdp; // 32 → 32.01
+  static double get borderThin => 1; // fixed
+}
+"
+`;
+
+exports[`code > gtk theme file 1`] = `
+"/* AppDimens: base screen 390×844, auto. Use: appdimens_scope_px(scope, SPACE_16), or the same text in responsive CSS. */
+#pragma once
+#define SPACE_16 "12.31asdp" /* 16 → 16 */
+#define TITULO_GRANDE "18.46assp" /* 24 → 24 */
+#define SIZE_2XL "24.62asdp" /* 32 → 32.01 */
+#define BORDER_THIN "1px" /* fixed */
+"
+`;
+
+exports[`code > kmp theme file 1`] = `
+"// AppDimens: base screen 390×844, auto
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.dp
+import com.appdimens.kmp.compose.auto.*
+
+object Dimens {
+    val space16: Dp @Composable get() = 12.31.asdp  // 16 → 16
+    val tituloGrande: TextUnit @Composable get() = 18.46.assp  // 24 → 24
+    val size2xl: Dp @Composable get() = 24.62.asdp  // 32 → 32.01
+    val borderThin: Dp = 1.dp  // fixed
+}
+"
+`;
+
+exports[`code > lvgl theme file 1`] = `
+"/* AppDimens: base screen 390×844, auto */
+#pragma once
+#include "lv_appdimens.h"
+#define SPACE_16 lv_ad_asdp(12) /* 16 → 15.6 */
+#define TITULO_GRANDE lv_ad_assp(18) /* 24 → 23.4 */
+#define SIZE_2XL lv_ad_asdp(25) /* 32 → 32.5 */
+#define BORDER_THIN 1 /* fixed */
+"
+`;
+
+exports[`code > python theme file 1`] = `
+"# AppDimens: base screen 390×844, auto
+import appdimens as ad
+
+
+def dimens():
+    """Read it again when the window changes."""
+    return {
+        "space_16": ad.asdp(12.31),  # 16 → 16
+        "titulo_grande": ad.assp(18.46),  # 24 → 24
+        "size_2xl": ad.asdp(24.62),  # 32 → 32.01
+        "border_thin": 1,  # fixed
+    }
+"
+`;
+
+exports[`code > qt theme file 1`] = `
+"// AppDimens: base screen 390×844, auto
+pragma Singleton
+import QtQuick 2.12
+import AppDimens 1.0
+
+QtObject {
+    readonly property real space16: AppDimens.asdp(12.31) // 16 → 16
+    readonly property real tituloGrande: AppDimens.assp(18.46) // 24 → 24
+    readonly property real size2xl: AppDimens.asdp(24.62) // 32 → 32.01
+    readonly property real borderThin: 1 // fixed
+}
+"
+`;
+
+exports[`code > react-native theme file 1`] = `
+"// AppDimens: base screen 390×844, auto
+import { asdp, assp } from 'appdimens-react-native/auto';
+
+/** Call it inside createDimenStyles, so the values follow the window. */
+export const dimens = () => ({
+  space16: asdp(12.31), // 16 → 16
+  tituloGrande: assp(18.46), // 24 → 24
+  size2xl: asdp(24.62), // 32 → 32.01
+  borderThin: 1, // fixed
+});
+"
+`;
+
+exports[`code > roku theme file 1`] = `
+"' AppDimens: base screen 390×844, auto
+function Dimens() as object
+    ad = AppDimens()
+    return {
+        space16: ad.asdp(12.31) ' 16 → 16
+        tituloGrande: ad.assp(18.46) ' 24 → 24
+        size2xl: ad.asdp(24.62) ' 32 → 32.01
+        borderThin: 1 ' fixed
+    }
+end function
+"
+`;
+
+exports[`code > web theme file 1`] = `
+"/* AppDimens: base screen 390×844, auto */
+/* webdimens: install({ strategies: ['auto'] }) */
+:root {
+  --space-16: calc(12.31 * var(--asdp)); /* 16 → 16 */
+  --titulo-grande: calc(18.46 * var(--assp)); /* 24 → 24 */
+  --2xl: calc(24.62 * var(--asdp)); /* 32 → 32.01 */
+  --border-thin: 1px; /* fixed */
+}
+"
+`;
