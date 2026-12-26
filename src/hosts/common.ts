@@ -1,7 +1,7 @@
 /** What every design tool shares: the conversation with the interface and the steps of a preview. */
 import { applyPlan, type Canvas } from '../core/apply';
 import { DEFAULT_SETTINGS, type Capabilities, type DesignNode, type PreviewResult, type Props, type Settings, type TokenTable, type ToHost, type ToUi } from '../core/model';
-import { findOverflow, planScreen } from '../core/plan';
+import { findOverflow, planScreen, type Box } from '../core/plan';
 import { baseOf } from '../core/screens';
 
 /** A copy of a screen that is being adapted. */
@@ -28,7 +28,9 @@ export interface Host<N> {
   read(node: N, budget: { left: number }): DesignNode | Promise<DesignNode>;
   /** Copies `node` next to the original, at (x, y), and unlinks component copies unless `keepInstances`. */
   copy(node: N, name: string, x: number, y: number, keepInstances: boolean): Copy | Promise<Copy>;
-  /** Selects the new screens and closes the undo step. */
+  /** Everything beside a screen, itself included, so that previews never land on something. Same coordinates as `describe`. */
+  beside(node: N): { x: number; y: number; width: number; height: number }[];
+  /** Shows the new screens and closes the undo step. The selection stays, so the person can adjust and try again. */
   done(ids: string[]): void;
   readTokens(): string | Promise<string>;
   writeTokens?(table: TokenTable): string[] | Promise<string[]>;
@@ -38,6 +40,16 @@ export interface Host<N> {
 /** Enough for any screen; keeps the tool responsive when somebody selects a whole page of screens. */
 export const NODE_BUDGET = 3000;
 const MARGIN = 80;
+
+/** The first place from `x` to the right where a screen fits with a margin around it. */
+export function freeSpot(taken: readonly Box[], x: number, y: number, width: number, height: number): number {
+  let at = x;
+  for (;;) {
+    const hit = taken.filter((b) => b.x < at + width + MARGIN && b.x + b.width + MARGIN > at && b.y < y + height + MARGIN && b.y + b.height + MARGIN > y);
+    if (!hit.length) return at;
+    at = Math.max(...hit.map((b) => b.x + b.width + MARGIN));
+  }
+}
 
 export function readSettings(json: string | null | undefined): Settings | null {
   if (!json) return null;
@@ -98,17 +110,13 @@ export function connect<N>(host: Host<N>): { receive(message: ToHost): Promise<v
     if (!screens.size) return host.post({ type: 'error', message: 'noScreen' });
     const results: PreviewResult[] = [];
     const made: string[] = [];
-    // Copies of several screens go in rows, so they never land on each other.
-    const all = [...screens.values()].map((n) => host.describe(n));
-    const right = Math.max(...all.map((s) => s.x + s.width));
-    let top = Math.min(...all.map((s) => s.y));
     for (const node of screens.values()) {
       const from = host.describe(node);
       const base = baseOf(settings, from)!;
-      let x = right + MARGIN;
-      let tallest = from.height;
+      const right = from.x + from.width + MARGIN;
+      const taken = host.beside(node);
       for (const screen of options.screens) {
-        const copy = await host.copy(node, `${from.name} · ${screen.name}`, x, top, options.keepInstances);
+        const copy = await host.copy(node, `${from.name} · ${screen.name}`, right, from.y, options.keepInstances);
         try {
           if (settings.drawnAt !== 1) {
             await copy.scale(copy.rootId, 1 / settings.drawnAt);
@@ -117,17 +125,17 @@ export function connect<N>(host: Host<N>): { receive(message: ToHost): Promise<v
           const before = await copy.read();
           await applyPlan(copy, before, planScreen(before, settings, base, screen, { infer: options.infer, uniform: copy.linked }));
           const after = await copy.read();
+          const x = freeSpot(taken, right, from.y, after.width, after.height);
+          await copy.move(copy.rootId, x, from.y);
+          taken.push({ x, y: from.y, width: after.width, height: after.height });
           copy.finish();
           results.push({ screen: `${from.name} · ${screen.name}`, overflow: findOverflow(before, after), missingFonts: copy.missingFonts });
           made.push(copy.rootId);
-          x += after.width + MARGIN;
-          tallest = Math.max(tallest, after.height);
         } catch (error) {
           copy.remove(); // never leave half an adapted screen behind
           throw error;
         }
       }
-      top += tallest + MARGIN;
     }
     host.done(made);
     host.post({ type: 'previewed', results });

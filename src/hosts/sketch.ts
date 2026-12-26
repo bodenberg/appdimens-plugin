@@ -207,6 +207,7 @@ const host: Host<Layer> = {
     return screen;
   },
   describe(l) { const { x, y, width, height } = l.frame; return { id: l.id, name: l.name, x, y, width, height }; },
+  beside: (l) => (isGroup(l.parent) ? l.parent.layers : []).map(({ frame: { x, y, width, height } }) => ({ x, y, width, height })),
   read,
   copy,
   done(ids) {
@@ -214,7 +215,6 @@ const host: Host<Layer> = {
     if (!doc) return;
     const made = (doc.selectedPage as Page).layers.filter((l) => ids.includes(l.id));
     if (!made.length) return;
-    doc.selectedLayers.layers = made;
     doc.centerOnLayer(made[0]!);
   },
   /** Sketch has no number variables; its text styles are the only sizes with a name. */

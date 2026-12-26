@@ -1,1 +1,1 @@
-{ "extends": "../tsconfig.json", "compilerOptions": { "lib": ["ES2023", "DOM"], "types": ["node"] }, "include": ["."] }
+{ "extends": "../tsconfig.json", "compilerOptions": { "lib": ["ES2023", "DOM"], "types": ["node"], "esModuleInterop": true }, "include": [".", "../src/hosts/sketch-remote.d.ts", "../node_modules/sketch-plugin-types/index.d.ts"] }

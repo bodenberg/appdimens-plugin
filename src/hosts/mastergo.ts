@@ -294,14 +294,12 @@ const host: Host<SceneNode> = {
     return screen;
   },
   describe(n) { const p = positionIn(n, frameOf(n)); return { id: n.id, name: n.name, ...p, width: n.width, height: n.height }; },
+  beside: (n) => ((parentOf(n) as { children?: readonly SceneNode[] } | null)?.children ?? []).map((s) => ({ ...positionIn(s, frameOf(s)), width: s.width, height: s.height })),
   read,
   copy,
   done(ids) {
-    const made = mg.document.currentPage.children.filter((n) => ids.includes(n.id));
-    if (made.length) {
-      mg.document.currentPage.selection = made;
-      mg.viewport.scrollAndZoomIntoView(made);
-    }
+    const made = ids.map((id) => mg.getNodeById(id)).filter((n): n is SceneNode => !!n);
+    if (made.length) mg.viewport.scrollAndZoomIntoView(made);
     mg.commitUndo();
   },
   readTokens,

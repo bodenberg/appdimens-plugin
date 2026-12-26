@@ -54,14 +54,14 @@ function receive(message: ToUi): void {
     case 'init':
       capabilities = message.capabilities;
       if (message.settings) settings = message.settings;
-      if (message.locale) setLocale(message.locale);
+      setLocale(message.locale ?? navigator.language);
       if (!capabilities.preview) tab = 'code';
       break;
     case 'selection': selection = message; error = null; break;
     case 'previewed': working = false; results = message.results; break;
     case 'tokens': tokens = { text: message.json, ext: '.json', mode: undefined }; break;
     case 'wroteTokens': wrote = message.collections; break;
-    case 'theme': document.documentElement.dataset.theme = message.theme === 'dark' ? 'dark' : 'light'; return;
+    case 'theme': told = message.theme; return readTheme();
     case 'error': working = false; error = message.message; break;
   }
   render();
@@ -211,17 +211,19 @@ function previewPanel(): Node[] {
   const list = (screens: readonly TargetScreen[]) => h('ul', { class: 'devices' }, screens.map((s) => h('li', {}, h('label', {},
     h('input', { id: `t-${s.id}`, type: 'checkbox', checked: chosen.has(s.id), onchange: (e: Event) => toggle(s.id, (e.target as HTMLInputElement).checked) }),
     h('span', { class: 'name' }, shortName(s.name)), h('span', { class: 'num' }, size(s)), h('span', { class: 'num' }, factor(s))))));
-  const added = { width: h('input', { id: 'add-width', type: 'number', min: '1', placeholder: t('width'), 'aria-label': t('width') }), height: h('input', { id: 'add-height', type: 'number', min: '1', placeholder: t('height'), 'aria-label': t('height') }) };
+  // Not a form: some tools show this page in a frame that may not submit one.
+  const add = () => {
+    const id = `${Number(added.width.value)}x${Number(added.height.value)}`;
+    if (screenById(id) && !chosen.has(id)) toggle(id, true);
+  };
+  const onkeydown = (e: Event) => { if ((e as KeyboardEvent).key === 'Enter') add(); };
+  const added = { width: h('input', { id: 'add-width', onkeydown, type: 'number', min: '1', placeholder: t('width'), 'aria-label': t('width') }), height: h('input', { id: 'add-height', onkeydown, type: 'number', min: '1', placeholder: t('height'), 'aria-label': t('height') }) };
   return [
     h('h2', { class: 'name' }, selection.root.name),
     sizesDrawing(from, targets()),
     ...(own.length ? [list(own)] : []),
     ...grouped().map((g) => h('div', {}, h('h2', {}, g.group), list(g.screens))),
-    h('form', { class: 'stack', onsubmit: (e: Event) => {
-      e.preventDefault();
-      const id = `${Number(added.width.value)}x${Number(added.height.value)}`;
-      if (screenById(id) && !chosen.has(id)) toggle(id, true);
-    } }, h('h2', {}, t('addSize')), h('div', { style: 'display:grid;grid-template-columns:1fr 1fr auto;gap:8px' }, added.width, added.height, h('button', { id: 'add', class: 'plain' }, t('add')))),
+    h('div', { class: 'stack' }, h('h2', {}, t('addSize')), h('div', { style: 'display:grid;grid-template-columns:1fr 1fr auto;gap:8px' }, added.width, added.height, h('button', { id: 'add', class: 'plain', type: 'button', onclick: add }, t('add')))),
     check('infer', t('infer'), options.infer, (infer) => { options = { ...options, infer }; }, t('inferHint')),
     ...(capabilities.keepInstances ? [check('keep', t('keep'), options.keepInstances, (keepInstances) => { options = { ...options, keepInstances }; }, t('keepHint'))] : []),
   ];
@@ -357,7 +359,7 @@ function writeTokens(entries: ThemeEntry[], from: Screen & { name?: string }): v
       screens: screens.map((s) => `${shortName(s.name)} ${size(s)}`),
       tokens: entries.map((e) => ({
         name: tokenName(e.name), kind: e.kind,
-        values: ratios.map((r) => round(e.kind === 'fixed' ? e.value : e.value * (e.kind === 'text' ? r.sp : r.dp)) * settings.drawnAt),
+        values: ratios.map((r) => round(e.value * settings.drawnAt * (e.kind === 'fixed' ? 1 : e.kind === 'text' ? r.sp : r.dp))),
       })),
     } });
   } catch (e) {
@@ -405,11 +407,13 @@ function render(): void {
 
 // ------------------------------------------------------------------------------------------------ theme
 
+/** What the tool itself said, by message. */
+let told: string | undefined;
 /** Each tool says its theme its own way; the system's is the fallback. */
 function readTheme(): void {
   const root = document.documentElement;
   const said = root.classList.contains('figma-dark') || document.body.dataset.framerTheme === 'dark' ? 'dark'
-    : root.classList.contains('figma-light') || document.body.dataset.framerTheme === 'light' ? 'light' : new URLSearchParams(location.search).get('theme');
+    : root.classList.contains('figma-light') || document.body.dataset.framerTheme === 'light' ? 'light' : told;
   root.dataset.theme = said === 'dark' || said === 'light' ? said : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 readTheme();

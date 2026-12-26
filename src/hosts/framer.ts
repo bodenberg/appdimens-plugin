@@ -93,6 +93,7 @@ export function start(toUi: (message: ToUi) => void): (message: ToHost) => void 
     selection: () => selection,
     screenOf: () => screen?.node ?? null,
     describe: (n) => ({ id: n.id, name: ('name' in n && n.name) || 'Frame', x: screen!.x, y: screen!.y, width: screen!.width, height: screen!.height }),
+    beside: () => [],
     read: (n, budget) => read(n, budget),
     copy() { throw new Error('Framer has no preview'); },
     done() {},

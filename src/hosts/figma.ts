@@ -333,14 +333,12 @@ const host: Host<SceneNode> = {
   selection: () => api.currentPage.selection,
   screenOf,
   describe: (n) => ({ id: n.id, name: n.name, x: n.x, y: n.y, width: n.width, height: n.height }),
+  beside: (n) => ((n.parent && 'children' in n.parent ? n.parent.children : []) as readonly SceneNode[]).map(({ x, y, width, height }) => ({ x, y, width, height })),
   read,
   copy,
   done(ids) {
-    const made = api.currentPage.children.filter((n) => ids.includes(n.id));
-    if (made.length) {
-      api.currentPage.selection = made;
-      api.viewport.scrollAndZoomIntoView([...made]);
-    }
+    const made = api.currentPage.findAll((n) => ids.includes(n.id));
+    if (made.length) api.viewport.scrollAndZoomIntoView(made);
     api.commitUndo();
   },
   readTokens,

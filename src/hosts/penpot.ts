@@ -86,7 +86,7 @@ function read(s: Shape, budget: { left: number }): DesignNode {
   const parent = s.parent;
   const { props, ranges, tracks } = propsOf(s);
   const layout = layoutOf(s);
-  const flows = layoutOf(parent) !== undefined && !s.layoutChild?.absolute;
+  const flows = !!layoutOf(parent) && !s.layoutChild?.absolute;
   const applied = s.tokens as Partial<Record<TokenProperty, string>>;
   const bound: Partial<Record<Prop, string>> = {};
   for (const prop of Object.keys(props) as Prop[]) {
@@ -237,7 +237,10 @@ function writeTokens(table: TokenTable): string[] {
 /** Every token set as a W3C token file. */
 function readTokens(): string {
   const file: Record<string, unknown> = {};
-  for (const set of penpot.library.local.tokens.sets) {
+  // The sets this plugin wrote are results; converting them again would only repeat them.
+  const all = penpot.library.local.tokens.sets;
+  const own = all.filter((s) => !s.name.startsWith('AppDimens/'));
+  for (const set of own.length ? own : all) {
     const tree: Record<string, unknown> = (file[set.name] = {});
     for (const token of set.tokens) {
       if (typeof token.value !== 'string') continue;
@@ -264,14 +267,12 @@ const host: Host<Shape> = {
     return screen;
   },
   describe: (s) => ({ id: s.id, name: s.name, x: s.x, y: s.y, width: s.width, height: s.height }),
+  beside: (s) => (s.parent && 'children' in s.parent ? s.parent.children : []).map(({ x, y, width, height }) => ({ x, y, width, height })),
   read,
   copy,
   done(ids) {
     const made = ids.map((id) => penpot.currentPage?.getShapeById(id)).filter((s): s is Shape => !!s);
-    if (made.length) {
-      penpot.selection = made;
-      penpot.viewport.zoomIntoView(made);
-    }
+    if (made.length) penpot.viewport.zoomIntoView(made);
   },
   readTokens,
   writeTokens,
@@ -288,7 +289,10 @@ async function inOneStep(message: ToHost): Promise<void> {
     if (block) penpot.history.undoBlockFinish(block);
   }
 }
-penpot.ui.open('AppDimens', `ui.html?theme=${penpot.theme}`, { width: 380, height: 640 });
-penpot.ui.onMessage((message: ToHost) => void inOneStep(message));
+penpot.ui.open('AppDimens', 'ui.html', { width: 380, height: 640 });
+penpot.ui.onMessage((message: ToHost) => {
+  if (message.type === 'ready') penpot.ui.sendMessage({ type: 'theme', theme: penpot.theme });
+  void inOneStep(message);
+});
 penpot.on('selectionchange', () => void link.selectionChanged());
 penpot.on('themechange', (theme) => penpot.ui.sendMessage({ type: 'theme', theme }));
