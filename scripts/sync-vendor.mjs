@@ -11,8 +11,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const PINS = {
-  'appdimens-web': 'fcfd0db187c422c10c6bd5cd5efd727329d34006',
-  'appdimens-skills': 'b9db36c32890cce54bbeab86cd3fe06b40089b5c',
+  'appdimens-web': '89a0f390838fef83a43ccf5e14ed597bd9e8d665',
+  'appdimens-skills': 'd92bd8a683a13959e8962d0535bf491468daf2fa',
 };
 
 const strategies = ['auto', 'density', 'diagonal', 'fill', 'fit', 'fluid', 'interpolated', 'logarithmic', 'percent', 'perimeter', 'power'];

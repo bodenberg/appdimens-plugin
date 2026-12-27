@@ -1,4 +1,4 @@
-// Copied by scripts/sync-vendor.mjs from bodenberg/appdimens-web@fcfd0db src/core/scaled.ts. Do not edit here.
+// Copied by scripts/sync-vendor.mjs from bodenberg/appdimens-web@89a0f39 src/core/scaled.ts. Do not edit here.
 import { INV_BASE_RATIO } from './constants';
 import { defineStrategy, readScreenDp, type StrategyDef } from './strategy';
 

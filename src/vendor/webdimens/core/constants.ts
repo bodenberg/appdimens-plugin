@@ -1,4 +1,4 @@
-// Copied by scripts/sync-vendor.mjs from bodenberg/appdimens-web@fcfd0db src/core/constants.ts. Do not edit here.
+// Copied by scripts/sync-vendor.mjs from bodenberg/appdimens-web@89a0f39 src/core/constants.ts. Do not edit here.
 /**
  * Design reference constants — identical to `DesignScaleConstants` / `DimenCache`
  * in AppDimens Dynamic 3.2.0 (Android). Do not change: every strategy formula

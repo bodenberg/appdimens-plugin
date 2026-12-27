@@ -1,4 +1,4 @@
-// Copied by scripts/sync-vendor.mjs from bodenberg/appdimens-web@fcfd0db src/custom/engine.ts. Do not edit here.
+// Copied by scripts/sync-vendor.mjs from bodenberg/appdimens-web@89a0f39 src/custom/engine.ts. Do not edit here.
 /**
  * Custom scaling strategies — platform-free engine (port of Android `library-custom`).
  *
@@ -877,6 +877,25 @@ export function configToSpec(id: string, c: ScalingConfig): ScalingStrategySpec 
   return spec;
 }
 
+const MAX_JSON_DEPTH = 64;
+
+/** Remote JSON nested without end is refused, as on every platform, instead of read. */
+function checkDepth(json: string): void {
+  let depth = 0;
+  let inString = false;
+  for (let i = 0; i < json.length; i++) {
+    const c = json[i];
+    if (inString) {
+      if (c === '\\') i++;
+      else if (c === '"') inString = false;
+    } else if (c === '"') inString = true;
+    else if (c === '[' || c === '{') {
+      if (++depth > MAX_JSON_DEPTH)
+        throw new SyntaxError(`Invalid JSON: nested more than ${MAX_JSON_DEPTH} levels`);
+    } else if (c === ']' || c === '}') depth--;
+  }
+}
+
 /** Parses a strategies document, a single spec or an array; resolves `extends` with `lookup`. */
 export function parseStrategiesDocument(
   input: string | ScalingStrategiesDocument | ScalingStrategySpec | readonly ScalingStrategySpec[],
@@ -884,6 +903,7 @@ export function parseStrategiesDocument(
 ): { configs: Map<string, ScalingConfig>; defaultId?: string } {
   let root: unknown = input;
   if (typeof input === 'string') {
+    checkDepth(input);
     try {
       root = JSON.parse(input);
     } catch (e) {

@@ -1,4 +1,4 @@
-// Copied by scripts/sync-vendor.mjs from bodenberg/appdimens-web@fcfd0db src/core/enums.ts. Do not edit here.
+// Copied by scripts/sync-vendor.mjs from bodenberg/appdimens-web@89a0f39 src/core/enums.ts. Do not edit here.
 /**
  * Enum-like constants mirroring `com.appdimens.dynamic.common` (Android).
  *

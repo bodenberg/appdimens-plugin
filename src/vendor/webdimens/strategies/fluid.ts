@@ -1,4 +1,4 @@
-// Copied by scripts/sync-vendor.mjs from bodenberg/appdimens-web@fcfd0db src/strategies/fluid.ts. Do not edit here.
+// Copied by scripts/sync-vendor.mjs from bodenberg/appdimens-web@89a0f39 src/strategies/fluid.ts. Do not edit here.
 import { FLUID_MAX_FACTOR, FLUID_MAX_WIDTH, FLUID_MIN_FACTOR, FLUID_MIN_WIDTH } from '../core/constants';
 import { defineStrategy, readScreenDp, type StrategyDef } from '../core/strategy';
 

@@ -1,4 +1,4 @@
-// Copied by scripts/sync-vendor.mjs from bodenberg/appdimens-skills@b9db36c tools/appdimens-kit/lib/devices.mjs. Do not edit here.
+// Copied by scripts/sync-vendor.mjs from bodenberg/appdimens-skills@d92bd8a tools/appdimens-kit/lib/devices.mjs. Do not edit here.
 // Base-device catalog: logical size as listed (orientation per entry; dp / pt / CSS px) of the screens designs and
 // previews are usually made for. The base device is the denominator of every conversion:
 // a value that looks right on the base device must still look right there after migration.
