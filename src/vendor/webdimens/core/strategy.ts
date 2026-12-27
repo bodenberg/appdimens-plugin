@@ -1,4 +1,4 @@
-// Copied by scripts/sync-vendor.mjs from bodenberg/appdimens-web@fcfd0db src/core/strategy.ts. Do not edit here.
+// Copied by scripts/sync-vendor.mjs from bodenberg/appdimens-web@89a0f39 src/core/strategy.ts. Do not edit here.
 import { ADJUSTMENT_SCALE, BASE_WIDTH_DP, INV_BASE_RATIO, SENSITIVITY_DEFAULT } from './constants';
 import { DpQualifier, Inverter } from './enums';
 import { assertFiniteK, type DimenMetrics } from './metrics';

@@ -1,4 +1,4 @@
-// Copied by scripts/sync-vendor.mjs from bodenberg/appdimens-web@fcfd0db src/strategies/auto.ts. Do not edit here.
+// Copied by scripts/sync-vendor.mjs from bodenberg/appdimens-web@89a0f39 src/strategies/auto.ts. Do not edit here.
 import { AUTO_TRANSITION_DP, INV_BASE_RATIO, LOG_SENSITIVITY } from '../core/constants';
 import { defineStrategy, readScreenDp, type StrategyDef } from '../core/strategy';
 

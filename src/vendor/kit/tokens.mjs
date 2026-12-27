@@ -1,4 +1,4 @@
-// Copied by scripts/sync-vendor.mjs from bodenberg/appdimens-skills@b9db36c tools/appdimens-kit/lib/tokens.mjs. Do not edit here.
+// Copied by scripts/sync-vendor.mjs from bodenberg/appdimens-skills@d92bd8a tools/appdimens-kit/lib/tokens.mjs. Do not edit here.
 // Reads design-token files from any design tool and classifies each size, so a whole scale can be
 // converted for the base screen in one step (`cli.mjs tokens`).
 //

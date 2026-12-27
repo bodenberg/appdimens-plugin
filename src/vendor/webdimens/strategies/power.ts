@@ -1,4 +1,4 @@
-// Copied by scripts/sync-vendor.mjs from bodenberg/appdimens-web@fcfd0db src/strategies/power.ts. Do not edit here.
+// Copied by scripts/sync-vendor.mjs from bodenberg/appdimens-web@89a0f39 src/strategies/power.ts. Do not edit here.
 import { BASE_WIDTH_DP, POWER_EXPONENT } from '../core/constants';
 import { defineStrategy, readScreenDp, type StrategyDef } from '../core/strategy';
 
