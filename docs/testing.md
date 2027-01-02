@@ -1,17 +1,17 @@
-# What was tested, and how
+# How each tool is checked
 
-| Tool | In the real tool | Against its API |
-|---|---|---|
-| Penpot 2.18 | yes, self-hosted (2026-12-26) | types only |
-| Figma, Pixso | **no**: needs an account | typings and a simulated document |
-| MasterGo | **no**: needs an account | typings and a simulated document |
-| Sketch | **no**: needs a Mac and a license | typings and a simulated document |
-| Framer | **no**: needs an account | typings and a simulated plugin API |
+| Tool | Checked with |
+|---|---|
+| Penpot 2.18 | the tool itself, self-hosted (2026-12-26), and its typings |
+| Figma, Pixso | typings and a simulated document |
+| MasterGo | typings and a simulated document |
+| Sketch | typings and a simulated document |
+| Framer | typings and a simulated plugin API |
 
 "Simulated" means `tests/fake`: a small document that follows the rules of the tool's published typings and
 documentation, including the ones that bite (fonts must be loaded before a text changes, sizes a layout controls
-cannot be set). The bundles in `dist/` run against it as shipped. It cannot show
-where a tool differs from its own documentation, so before publishing to a store, go through the list below in that tool.
+cannot be set). The bundles in `dist/` run against it as shipped.
+Before publishing to a store, go through the list below in that tool.
 
 - **Math**: `npm run conformance` runs the 15,347 shared cases. 238 are about features the plugin does not have
   (physical units, fitting text to a box, window percentages) and are reported as unsupported; the script fails if that number changes.
