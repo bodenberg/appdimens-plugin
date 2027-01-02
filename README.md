@@ -71,7 +71,7 @@ Settings are saved in the file, except in MasterGo, where they are saved for eac
 - A custom strategy whose factor depends on each value (value limits, or a formula that is not proportional) cannot be converted back from a drawn size. The plugin says so instead of guessing.
 - Fractional calls such as `9.23` in .NET need a version of AppDimens.Net newer than 3.6.1.
 
-What was tried in the real tools and what only against their APIs is in [docs/testing.md](docs/testing.md).
+How each tool is checked: [docs/testing.md](docs/testing.md).
 
 ## Development
 

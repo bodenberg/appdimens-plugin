@@ -71,7 +71,7 @@ Os ajustes ficam salvos no arquivo, exceto no MasterGo, onde ficam salvos para c
 - Uma estratégia personalizada cujo fator depende de cada valor (limites de valor, ou uma fórmula que não é proporcional) não pode ser convertida de volta a partir do desenho. O plugin avisa em vez de adivinhar.
 - Chamadas com fração, como `9.23`, no .NET precisam de uma versão do AppDimens.Net mais nova que a 3.6.1.
 
-O que foi testado nas ferramentas reais e o que foi testado só contra as APIs delas está em [docs/testing.md](docs/testing.md) (em inglês).
+Como cada ferramenta é verificada: [docs/testing.md](docs/testing.md) (em inglês).
 
 ## Desenvolvimento
 
